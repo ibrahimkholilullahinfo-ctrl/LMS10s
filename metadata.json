@@ -1,0 +1,6 @@
+{
+  "name": "Alom's English Center — LMS",
+  "description": "Admin-controlled English learning management system for IELTS, Spoken English, Grammar, Academic English, and Live Batches.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

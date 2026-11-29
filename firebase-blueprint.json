@@ -1,0 +1,315 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator account record for Alom's English Center.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student or admin user profile containing private contact info.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "LMS course catalog entry with pricing, instructor, and syllabus summary.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "subtitle": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "category": {
+          "type": "string",
+          "enum": ["IELTS", "Spoken English", "Grammar & Writing", "Academic (SSC/HSC)", "Kids English", "Business English"]
+        },
+        "level": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced", "All Levels"]
+        },
+        "instructorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "instructorTitle": { "type": "string", "maxLength": 140 },
+        "priceBdt": { "type": "number" },
+        "originalPriceBdt": { "type": "number" },
+        "thumbnailUrl": { "type": "string", "maxLength": 500 },
+        "durationLabel": { "type": "string", "maxLength": 40 },
+        "lessonCount": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "trashed": { "type": "boolean" },
+        "enrolledCount": { "type": "number" },
+        "rating": { "type": "number" },
+        "syllabusSummary": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "subtitle", "category", "level", "instructorName", "priceBdt", "published", "createdAt", "updatedAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Individual lesson, reading note, or interactive quiz inside a course.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "courseId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "moduleTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "orderIndex": { "type": "number" },
+        "type": { "type": "string", "enum": ["video", "reading", "quiz"] },
+        "durationLabel": { "type": "string", "maxLength": 32 },
+        "isFreePreview": { "type": "boolean" },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "notesMarkdown": { "type": "string", "maxLength": 10000 },
+        "quizQuestions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "courseId", "moduleTitle", "title", "orderIndex", "type", "isFreePreview", "createdAt", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Student enrollment record tracking completion, quiz scores, and status.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "studentEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "courseId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "courseTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "amountPaidBdt": { "type": "number" },
+        "promoCodeUsed": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["active", "completed", "suspended"] },
+        "completedLessonIds": { "type": "array" },
+        "quizScores": { "type": "object" },
+        "progressPercent": { "type": "number" },
+        "enrolledAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "studentName", "studentEmail", "courseId", "courseTitle", "amountPaidBdt", "status", "completedLessonIds", "progressPercent", "enrolledAt", "updatedAt"]
+    },
+    "LiveClass": {
+      "title": "LiveClass",
+      "description": "Scheduled live interactive English session managed by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "track": { "type": "string", "maxLength": 64 },
+        "instructorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "scheduledAtLabel": { "type": "string", "maxLength": 80 },
+        "durationMinutes": { "type": "number" },
+        "meetingLink": { "type": "string", "maxLength": 500 },
+        "seatsTotal": { "type": "number" },
+        "seatsBooked": { "type": "number" },
+        "published": { "type": "boolean" },
+        "trashed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "track", "instructorName", "scheduledAtLabel", "durationMinutes", "published", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Discount promo code for course enrollments.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "pattern": "^[A-Z0-9_\\-]+$", "maxLength": 32 },
+        "discountPercent": { "type": "number" },
+        "description": { "type": "string", "maxLength": 200 },
+        "active": { "type": "boolean" },
+        "usageCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountPercent", "active", "usageCount", "createdAt", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global storefront announcement banner, homepage CMS blocks, teachers, stats, and color theme configuration.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 120 },
+        "hotline": { "type": "string", "maxLength": 60 },
+        "supportEmail": { "type": "string", "maxLength": 200 },
+        "announcementText": { "type": "string", "maxLength": 300 },
+        "announcementTextBn": { "type": "string", "maxLength": 300 },
+        "announcementCta": { "type": "string", "maxLength": 80 },
+        "announcementCtaBn": { "type": "string", "maxLength": 80 },
+        "announcementActive": { "type": "boolean" },
+        "heroHeadline": { "type": "string", "maxLength": 200 },
+        "heroHeadlineBn": { "type": "string", "maxLength": 200 },
+        "heroSubheadline": { "type": "string", "maxLength": 500 },
+        "heroSubheadlineBn": { "type": "string", "maxLength": 500 },
+        "heroExploreCtaBn": { "type": "string", "maxLength": 100 },
+        "heroExploreCtaEn": { "type": "string", "maxLength": 100 },
+        "floatingEnrollBn": { "type": "string", "maxLength": 100 },
+        "floatingEnrollEn": { "type": "string", "maxLength": 100 },
+        "floatingEnrollActive": { "type": "boolean" },
+        "featuredCouponCode": { "type": "string", "maxLength": 32 },
+        "themeColors": { "type": "object" },
+        "sectionCopy": { "type": "object" },
+        "statsCounters": { "type": "object" },
+        "admissionBanner": { "type": "object" },
+        "heroTracks": { "type": "array" },
+        "campuses": { "type": "array" },
+        "offlinePrograms": { "type": "array" },
+        "onlineFeatures": { "type": "array" },
+        "offlineHighlights": { "type": "array" },
+        "studyResources": { "type": "array" },
+        "testimonials": { "type": "array" },
+        "teachers": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["announcementText", "announcementActive", "heroHeadline", "heroSubheadline", "updatedAt"]
+    },
+    "BranchManager": {
+      "title": "BranchManager",
+      "description": "Branch manager role assignment controlled exclusively by the single Super Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "branchName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email", "name", "branchName", "active", "createdAt", "updatedAt"]
+    },
+    "BranchRecord": {
+      "title": "BranchRecord",
+      "description": "Branch operational records (attendance, offline admissions, schedules, notices) managed by Branch Managers and Super Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "branchName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "recordType": { "type": "string", "enum": ["attendance", "admission", "notice", "schedule"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "studentEmail": { "type": "string", "maxLength": 200 },
+        "guardianEmail": { "type": "string", "maxLength": 200 },
+        "batchName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["present", "absent", "paid", "due", "active", "published"] },
+        "feePaidBdt": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 600 },
+        "dateLabel": { "type": "string", "maxLength": 80 },
+        "managerEmail": { "type": "string", "maxLength": 200 },
+        "managerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "branchName", "recordType", "title", "status", "dateLabel", "managerEmail", "createdAt", "updatedAt"]
+    },
+    "GuardianReport": {
+      "title": "GuardianReport",
+      "description": "Guardian-linked student academic progress, attendance, fees, and mentor notes controlled by Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "guardianEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "guardianName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "relation": { "type": "string", "maxLength": 60 },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "studentEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "branchName": { "type": "string", "maxLength": 120 },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "progressPercent": { "type": "number" },
+        "attendancePercent": { "type": "number" },
+        "quizScoreAvg": { "type": "number" },
+        "feeStatus": { "type": "string", "enum": ["Paid", "Due", "Scholarship"] },
+        "mentorFeedback": { "type": "string", "maxLength": 600 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "guardianEmail", "guardianName", "studentName", "studentEmail", "courseTitle", "progressPercent", "attendancePercent", "quizScoreAvg", "feeStatus", "active", "createdAt", "updatedAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Issued completion certificate verifiable by certificate ID.",
+      "type": "object",
+      "properties": {
+        "certId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "courseId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "courseTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "scorePercent": { "type": "number" },
+        "issuedAtLabel": { "type": "string", "maxLength": 64 },
+        "revoked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["certId", "studentUid", "studentName", "courseId", "courseTitle", "scorePercent", "issuedAtLabel", "revoked", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Single Super Admin directory"
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated by UID"
+    },
+    "/branch_managers/{managerId}": {
+      "schema": { "$ref": "#/entities/BranchManager" },
+      "description": "Branch manager assignments managed by Super Admin"
+    },
+    "/branch_records/{recordId}": {
+      "schema": { "$ref": "#/entities/BranchRecord" },
+      "description": "Branch attendance, admissions, schedules, and notices"
+    },
+    "/guardian_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/GuardianReport" },
+      "description": "Guardian-to-student academic reports and feedback"
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Publicly browsable course catalog"
+    },
+    "/courses/{courseId}/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Course lessons, notes, and interactive quizzes"
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Student course enrollments and progress"
+    },
+    "/live_classes/{classId}": {
+      "schema": { "$ref": "#/entities/LiveClass" },
+      "description": "Scheduled live interactive classes"
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Promo codes for course checkout"
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global storefront announcement, homepage sections, and theme settings"
+    },
+    "/certificates/{certId}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Verifiable student completion certificates"
+    }
+  }
+}
